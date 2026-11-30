@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nueva publicación{% endblock titulo %}
+
+{% block contenido %}
+    <h1>Nueva publicación</h1>
+
+    <form action="" method="post" class="formulario">
+        {% csrf_token %}
+
+        <p>
+            {{ form.titulo.label_tag }}
+            {{ form.titulo }}
+            {% if form.titulo.help_text %}
+                <span class="helptext">{{ form.titulo.help_text }}</span>
+            {% endif %}
+            {{ form.titulo.errors }}
+        </p>
+
+        <p>
+            {{ form.autor.label_tag }}
+            {{ form.autor }}
+            {{ form.autor.errors }}
+        </p>
+
+        <p>
+            {{ form.contenido.label_tag }}
+            {{ form.contenido }}
+            {{ form.contenido.errors }}
+        </p>
+
+        <button type="submit">Guardar</button>
+        <a href="{% url 'inicio' %}">Cancelar</a>
+    </form>
+{% endblock contenido %}
