@@ -3,6 +3,19 @@
 {% block titulo %}Inicio | Blog{% endblock titulo %}
 
 {% block contenido %}
+    {% if user.is_authenticated %}
+        <p class="banner-estado">
+            Bienvenido, <strong>{{ user.username }}</strong>.
+            <a href="{% url 'publicacion_nueva' %}">Escribe una publicación nueva</a>.
+        </p>
+    {% else %}
+        <p class="banner-estado">
+            ¿Quieres compartir tus ideas en el blog?
+            <a href="{% url 'registro' %}">Regístrate</a> o
+            <a href="{% url 'login' %}">inicia sesión</a> para publicar.
+        </p>
+    {% endif %}
+
     <h1>Publicaciones</h1>
 
     {% for publicacion in publicaciones %}
@@ -10,9 +23,11 @@
             <h2><a href="{{ publicacion.get_absolute_url }}">{{ publicacion.titulo }}</a></h2>
             <p class="meta">Por {{ publicacion.autor }} · {{ publicacion.fecha|date:"j \d\e F \d\e Y" }}</p>
             <p>{{ publicacion.contenido|truncatewords:30 }}</p>
-            <p class="acciones">
-                <a href="{% url 'publicacion_editar' publicacion.pk %}">Editar</a>
-            </p>
+            {% if user == publicacion.autor %}
+                <p class="acciones">
+                    <a href="{% url 'publicacion_editar' publicacion.pk %}">Editar</a>
+                </p>
+            {% endif %}
         </article>
     {% empty %}
         <p>Todavía no hay publicaciones.</p>

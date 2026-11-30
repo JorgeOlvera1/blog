@@ -9,10 +9,12 @@
         <div>{{ publicacion.contenido|linebreaks }}</div>
     </article>
 
-    <p class="acciones">
-        <a href="{% url 'publicacion_editar' publicacion.pk %}">Editar</a>
-        <a href="{% url 'publicacion_eliminar' publicacion.pk %}">Eliminar</a>
-    </p>
+    {% if user == publicacion.autor %}
+        <p class="acciones">
+            <a href="{% url 'publicacion_editar' publicacion.pk %}">Editar</a>
+            <a href="{% url 'publicacion_eliminar' publicacion.pk %}">Eliminar</a>
+        </p>
+    {% endif %}
 
     <a class="volver" href="{% url 'inicio' %}">&larr; Volver al inicio</a>
 {% endblock contenido %}
