@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Blog{% endblock titulo %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/logo.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+    <header>
+        <a class="marca" href="{% url 'inicio' %}">
+            <img src="{% static 'img/logo.svg' %}" alt="Logotipo del blog">
+            <span>Blog</span>
+        </a>
+    </header>
+
+    <main>
+        {% block contenido %}
+        {% endblock contenido %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Blog - Jorge Olvera Caldera</p>
+    </footer>
+</body>
+</html>

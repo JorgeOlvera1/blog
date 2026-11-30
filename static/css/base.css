@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background: #24467b;
+    padding: 12px 32px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.publicacion {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.publicacion h1,
+.publicacion h2 {
+    margin-top: 0;
+    color: #24467b;
+}
+
+.publicacion h2 a {
+    color: #24467b;
+    text-decoration: none;
+}
+
+.publicacion h2 a:hover {
+    text-decoration: underline;
+}
+
+.meta {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 8px;
+    color: #24467b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.volver:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #1e293b;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+    margin-top: auto;
+}
