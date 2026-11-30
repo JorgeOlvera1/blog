@@ -24,6 +24,12 @@ header {
     text-decoration: none;
 }
 
+.marca img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
 main {
     flex: 1;
     width: 100%;
